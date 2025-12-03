@@ -1,0 +1,737 @@
+/*padrão*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/*trocar isso*/
+:root {
+    --primary-pink: hsl(241, 89%, 22%);
+    --primary-purple: #111111;
+    --light-pink: #00f2fa;
+    --light-purple: #9b9b9b;
+    --dark-purple: #141313;
+    --white: #dbdbdb; 
+    --light-gray: #77aee6;
+    --text-dark: #000000;
+    --text-light: hsl(240, 2%, 12%);
+    --gradient: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+    --gradient-light: linear-gradient(135deg, var(--light-pink), var(--light-purple));
+    --shadow: 0 10px 25px rgba(139, 92, 246, 0.1);
+}
+/* troquei a fonte para poppins
+ - ajustei o tamnho da linha
+ - mudei a cor 
+ - e coloquei que o usuario não vera a parte oculta quando tiver espaço na direiita ou na esquerda
+ */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: black;
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+/*aqui deixei a posição fixa
+tirei a margin do topo
+coloquei 100% da largura
+mudei a cor de fundo
+adicionei um filtro que atrás dos elementos ele ficará azul
+e aumentei a ordem de empilahamento dos elementos 
+e coloquei uma trasição
+*/
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+/*aumentei o espaçamento interno*/
+.navegacao{
+    padding: 16px 0;
+}
+/* aqui utilizei o flex
+deixei alinhando para que tudo fique na mesma linha
+e alinhei os itens no centro*/
+.navegacao .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* todos os container ficarão com a largura de 1200px
+sem margem e espaçamento 
+espaçamento somente na horizontal*/
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/*coloquei display flexivel
+tirei a lista do menu
+e pus espaçamento interno*/
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+/*deixei flexivel
+alinhei os itens no centro
+pus um espaçamento interno entre os conteudos
+aumentei a fonte
+*/
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+}
+/*tirei a decoração do texto
+mudei a cor dele
+aumentei o peso da fonte
+aumentei a transição
+e deixei a posição relativa*/
+.nav-link {
+    margin-top: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+/*ao selecionar o menu 
+o menu vai ficar com a posição absoluta
+tirei o espaçamento de de baixo e da esquerda
+aumentei o tamanho da caixa
+mudei as cores
+e adicionei uma transição*/
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient);
+    transition: width 0.3s ease;
+}
+
+/* Indicador de navegação com animação suave ao passar o mouse */
+.nav-link:hover::after {
+    width: 100%;
+}
+/* tirei a vizualização dele
+deixei ele em colunas
+e deixei ele clicável*/
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+/* aumentei a largura e a altura
+mudei a cor do fundo
+adicionei margem
+e transição*/
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--primary-pink);
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* conteúdo principal */
+
+/*o minimo de largura é de 800pixel
+display flex
+alinhamos os itens no centro
+mudamos a cor de fundo
+deixei a posição relativa
+ocultei os limtes do conteúdo
+*/
+.inicial {
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    background: var(--gradient-light);
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+/* Sobreposição animada com padrão pontilhado para dar textura ao fundo */
+.inicial::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ff6b9d" opacity="0.1"/></svg>');
+    animation: float 20s ease-in-out infinite;
+}
+/* deixei o display flexivel
+com o maximo de largura de 600px
+e mudei a ordem de posicionamento*/
+.conteudoInicial {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+/* define o maximo e o minimo do tamanho da fonte
+aumentei o peso da fonte
+mudei a cor do fundo
+coloquei a margem e animação
+*/
+.tituloHome {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700;
+    margin-bottom: 16px;
+    animation: slideInLeft 1s ease-out;
+}
+/*aumentei a fonte
+mudei cor
+adicionei margem e coloquei animação*/
+.homeSubtitulo {
+    font-size: 19.2px;
+    color: black;
+    margin-bottom: 32px;
+    animation: slideInLeft 1s ease-out 0.2s both;
+}
+/*mudei a cor de fundo e a cor do texto
+adicionei bordas e espaçamento externo
+aumentei o tamnho da fonte
+deixei ele cliavel
+adicionei uma transição
+adicionei sombras e animação*/
+.botaoPedidos{
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    animation: slideInLeft 1s ease-out 0.4s both;
+}
+/* quando clicar ele sobe e poe sombras*/
+.botaoPedidos:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(139, 92, 246, 0.2);
+}
+/* deixei o display flexivel, alinhei os conteúdos no centro e mudei
+o posicionamento*/
+.home-imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+ /* Mantém a imagem principal em destaque com formato circular */
+.logoCliente {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    animation: bounce 2s ease-in-out infinite;
+    overflow: hidden;
+}
+/* aqui o tamanho da imagem esta 100% do tamanho do circulo*/
+.home-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Produtos Section */
+/*aumentei o conteúdo externo e mudei a cor do fundo*/
+.produtos {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.produtos-titulo {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 3rem;
+}
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.produto-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.produto-card:hover {
+    transform: translateY(-10px);
+    border: 2px solid var(--primary-pink);
+    box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+}
+
+.produto-image {
+    width: 100%;
+    height: 180px;
+    background: var(--gradient-light);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    overflow: hidden;
+}
+
+.produto-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.produto-card:hover .produto-image img {
+    /* Zoom leve para dar sensação de destaque no hover */
+    transform: scale(1.1);
+}
+
+.produto-image i {
+    font-size: 2rem;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.produto-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.produto-card p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.preco {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-pink);
+    margin-bottom: 1.5rem;
+}
+
+.btn-produto {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-produto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Sobre Section */
+.sobre {
+    padding: 100px 0;
+    background: var(--light-gray);
+}
+
+.sobre-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.sobre-text h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.sobre-text p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.diferenciais {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.diferencial {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.1);
+}
+
+.diferencial i {
+    font-size: 1.5rem;
+    color: var(--primary-pink);
+}
+
+.diferencial span {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.sobre-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chef-placeholder {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.sobre-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chef-placeholder i {
+    font-size: 6rem;
+    color: white;
+}
+
+/* Contato Section */
+.contato {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.contato-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+}
+
+.contato-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--light-gray);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--primary-pink);
+    min-width: 30px;
+}
+
+.info-item h4 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.info-item p {
+    color: var(--text-light);
+}
+
+.social-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.social-links a {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+.contato-form {
+    /* Painel claro para o formulário reforçando contraste com o fundo */
+    background: var(--light-gray);
+    padding: 2rem;
+    border-radius: 20px;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+}
+
+.btn-enviar {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Footer */
+.footer {
+    background: var(--text-dark);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.footer .logo {
+    color: white;
+}
+
+.footer .logo i {
+    color: var(--primary-pink);
+}
+
+/* Animations */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-20px);
+    }
+    60% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: white;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 2rem 0;
+    }
+
+    .nav-menu.active {
+        /* Menu móvel desliza da esquerda ao ser ativado */
+        left: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .hero-image {
+        margin-top: 2rem;
+    }
+
+    .cake-placeholder {
+        width: 200px;
+        height: 200px;
+    }
+
+    .cake-placeholder i {
+        font-size: 5rem;
+    }
+
+    .produtos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .contato-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .sobre-text h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .produto-card {
+        padding: 1.5rem;
+    }
+
+    .contato-form {
+        padding: 1.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Loading Animation */
+.loading {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
